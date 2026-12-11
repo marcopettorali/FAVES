@@ -53,6 +53,10 @@ class Discrete:
     def sample(self) -> float:
         return self.values[bisect_right(self._cdf, np.random.random())]
 
+    def samples(self, count: int, rng: np.random.Generator) -> np.ndarray:
+        """Draw many values at once, from a given generator."""
+        return np.asarray(self.values)[np.searchsorted(self._cdf, rng.random(count), side="right")]
+
 
 class Link:
     """A directed link with random throughput, in MB/s, drawn for each transmission."""
