@@ -1,0 +1,45 @@
+# Comparison of all the authentication policies in Livorno, Italy.
+
+name = "livorno"
+
+[deployment]
+# The fields below complete the name of the file.
+file = "../data/edge_nodes/livorno-{edge_nodes}en-{domains}dom-{organization}.json"
+edge_nodes = 75            # 50, 75, or 100
+domains = 8                # 1, 8, or 16
+organization = "clustered" # "clustered" or "random"
+neighbor_radius_m = 500.0  # Reach of the two PFA Neighbors policies
+
+[vehicles]
+count = 6
+policy = "all"           # A policy, or "all" to assign a different one to each of the first vehicles
+others_only_drive = true # The other vehicles only make traffic
+message_interval_s = 10.0
+stay_s = 3600.0
+
+[attacker]
+# Attacks against each edge node.
+mean_time_between_attacks_s = 300.0
+success_probability = 0.1
+
+[tls]
+key_exchange = "ml-kem-768" # "ecdhe", "ml-kem-768", or "hybrid"
+client_authentication = true
+message = 500               # Bytes
+processing_times = "../data/tls/{key_exchange}-{profile}.csv"
+
+[links]
+# Throughput distributions, in MB/s.
+vehicle_to_edge = "../data/links/its-g5.csv"
+edge_to_vehicle = "../data/links/its-g5.csv"
+edge_to_server = "../data/links/edge-server.csv"
+server_to_edge = "../data/links/edge-server.csv"
+server_to_server = "../data/links/server-server.csv"
+edge_to_edge = "../data/links/edge-edge.csv"
+
+[simulation]
+repetitions = 32
+processes = 8
+step_s = 1.0
+seed = 1000
+route_seed = 2000
